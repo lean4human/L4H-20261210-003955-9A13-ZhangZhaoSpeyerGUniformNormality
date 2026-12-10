@@ -32,11 +32,11 @@
         "locator": "arXiv:2408.15506v1, §4, Conjecture 4.8, printed and PDF p. 13. The integer rank domain and half-rank convention are in §1, pp. 1–2. The two limits and their normalization are in §4, pp. 8–9.",
         "path": "README.md",
         "prior_credit": "Zhang and Zhao prove the balanced-rank case in Theorem 4.1 and ask about arbitrary divergent ranks in Conjecture 4.8. The pinned TrureTuring result proves both limits for all eventually admissible divergent integer rank sequences.",
-        "revision": "e34e5e8d5fed1c300f41b31572c40b913e1b1e8b",
-        "sha256": "0c2e1370fcfc0fd479c21c092713f8ef35a92c605bf564f6c7acf4a047a76bfd"
+        "revision": "f2bacd31bb9c28760f3139f3ce20ce791c0b4aeb",
+        "sha256": "bbfff72aa5c743efe1fe67c82a0513e324d5bc531318bff089a5e68a5b021622"
       },
       "state": "preparing",
-      "target_digest": "9136751fbd56b876422cc6414ad6a686c90a8b036440d5149d800b4e3101772a"
+      "target_digest": "1874bb0d04299d3f0ed7f1205cee0101b9e833eadefcbf821833d370f4f1e1ef"
     }
   }
 }
