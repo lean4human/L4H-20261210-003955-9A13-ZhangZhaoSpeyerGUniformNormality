@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The tail may omit the indices zero and one. For odd sizes natural division rounds down, and for even sizes equality at half rank is included.",
+      "clause": "integer-half-rank",
+      "conclusion": "The eventual rank bounds are an antecedent of the joint CLT and LLT assertion for the Speyer sequence indexed by that rank function.",
+      "definitions": "Natural division by two computes the floor. The lower and upper inequalities express the inclusive rank domain used after rank-complement symmetry.",
+      "dependencies": "Section 1 on pages 1–2 supplies the integer matroid rank domain and the restriction after g(n,d) equals g(n,n−d). Lean uses Nat division and Filter.atTop.",
+      "hypotheses": "On the admissible tail the rank lies between one and the floor of half the ground-set size. The separate Tendsto premise gives rank divergence.",
+      "nonvacuity": "The sequence d(n) equal to the floor of n/2 has positive ranks for n at least two and satisfies the upper bound by equality.",
+      "quantifiers": "The universal quantifier ranges over every natural-number-valued sequence. The half-rank bounds hold on one tail of the natural-number index.",
+      "scope_and_credit": "Conjecture 4.8 uses the phrase “real function” in a context with integer matroid ranks. The target follows the standing half-rank convention and the pinned claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite exceptional initial ranks do not affect convergence. Bounded rank or a rank that repeatedly drops below some fixed bound fails this premise.",
+      "clause": "rank-divergence",
+      "conclusion": "Every eventually admissible rank function with this convergence has to satisfy both limit predicates on its polynomial sequence.",
+      "definitions": "Convergence to positive infinity of the integer-valued rank function corresponds to Tendsto from the natural atTop filter to the natural atTop filter.",
+      "dependencies": "The convergence premise comes from Conjecture 4.8 on page 13 and occurs verbatim as a Lean premise in the pinned upstream claim.",
+      "hypotheses": "Rank divergence is required together with eventual half-rank admissibility. These two hypotheses leave the growth rate and monotonicity free.",
+      "nonvacuity": "For each natural rank bound B, d(n) equal to the floor of n/2 satisfies d(n) at least B for all n at least 2B.",
+      "quantifiers": "For each natural lower bound on rank there is a tail of size indices on which all ranks are at least that bound.",
+      "scope_and_credit": "The divergent-rank premise is attributed to Zhang and Zhao. The frozen target retains the full eventually admissible integer-sequence generality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the stated range all factorial arguments are nonnegative and the denominator is positive. At rank one the interval contains just the exponent one.",
+      "clause": "speyer-polynomial",
+      "conclusion": "The factorial formula determines the row polynomial g(n,d(n)) used in both probability estimates with exponent and coefficient matched term by term.",
+      "definitions": "The coefficient of each X power has numerator factorial (n−i−1)! and the three displayed denominator factorials, with real-valued division.",
+      "dependencies": "Proposition 1.1, equation (1.1), states Speyer’s formula. The coefficient body agrees with upstream g at lines 141–143 of the pinned file.",
+      "hypotheses": "The source formula applies for n at least two and 1 ≤ d ≤ n−1. Each tail row satisfying the target half-rank premise is in that domain.",
+      "nonvacuity": "For instance n=2 and d=1 give the polynomial X with positive coefficient and positive evaluation at one.",
+      "quantifiers": "Each admissible integer pair of size and rank defines a polynomial. The summation enumerates every integer exponent from one to min(d,n−d), inclusive.",
+      "scope_and_credit": "Speyer’s formula is restated by Zhang and Zhao with credit to Speyer’s Proposition 10.1. The two local definitions encode that same polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At negative k the conditional selects zero. For k above degree the coefficient is zero. The constant coefficient vanishes for the admissible Speyer polynomials.",
+      "clause": "normalized-coefficient-law",
+      "conclusion": "The natural support restriction in the central sum and the integer floor in the local expression use one coefficient law with zero extension.",
+      "definitions": "The normalized mass is the coefficient at k divided by f_n(1). Lean explicitly assigns zero for negative indices and uses the polynomial coefficient at k.toNat for nonnegative indices.",
+      "dependencies": "Section 4 on pages 8–9 defines p(n,k) as a normalized coefficient. Polynomial coefficient indexing, evaluation at one and integer conversion implement it.",
+      "hypotheses": "The half-rank premise guarantees a nonempty polynomial sum with positive displayed coefficients on the summation range, so f_n(1) is positive on the tail.",
+      "nonvacuity": "The positive term at exponent one exists on each valid row. The row sum of coefficients is f_n(1), so the resulting nonnegative masses sum to one.",
+      "quantifiers": "The law assigns mass to each integer k on every eventually admissible row, using the same normalization for the central sum and local floor evaluation.",
+      "scope_and_credit": "The law follows Zhang and Zhao’s normalized coefficients. The frozen manuscript and target make its zero extension explicit for integer sampling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank one can have zero variance. The formulas still define the square-root scale, and divergent ranks are eventually at least two.",
+      "clause": "moments-and-scale",
+      "conclusion": "The same mean and standard deviation enter the two threshold expressions. The local probability is multiplied by the standard deviation.",
+      "definitions": "The first derivative ratio is the mean. The second derivative ratio plus the mean minus the square of the mean is the variance, whose nonnegative square root is the scale.",
+      "dependencies": "The paper’s equations (4.2) and (4.3) give the two moment ratios. Lean takes two polynomial derivatives for f_n double prime and uses Real.sqrt.",
+      "hypotheses": "On the admissible tail the normalization denominator is positive and the variance of the normalized coefficient law is nonnegative.",
+      "nonvacuity": "For admissible rank at least two the displayed formula gives positive masses at exponents one and two, which gives positive variance on this tail.",
+      "quantifiers": "Every eventual admissible row has its own real-valued mean, variance and standard deviation, independent of the threshold used in the two estimates.",
+      "scope_and_credit": "The moment formulas appear in Zhang and Zhao’s presentation of Bender’s criterion. Variance divergence is used in the cited proof and is absent from the frozen premises.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes equality at a lattice point. A threshold below zero yields an empty sum, and one at or above the degree gives the entire row mass.",
+      "clause": "uniform-clt",
+      "conclusion": "Uniform convergence follows from the shared tail bound at epsilon/2, which bounds the supremum by epsilon/2. A supremum tending to zero also gives the displayed shared epsilon tail.",
+      "definitions": "The cumulative mass sums degrees zero through natDegree after filtering by the inclusive real threshold. Phi is the standard Gaussian CDF.",
+      "dependencies": "The CLT is defined in Section 4 on page 8, with the normalization given at the top of page 9. Mathlib provides the real Gaussian CDF with parameters zero and one.",
+      "hypotheses": "The outer target requires eventual half-rank admissibility and divergence. The central limit uses the resulting normalized row law and its derivative-ratio moments.",
+      "nonvacuity": "For n on an admissible tail the mass at exponent one is positive, so the filtered sum changes as the real threshold passes through the support.",
+      "quantifiers": "Each positive epsilon permits a common tail on which the absolute error is strictly below epsilon at every real threshold t.",
+      "scope_and_credit": "This clause is the central-limit component of Conjecture 4.8. Theorem 4.1 establishes that component for balanced ranks and includes a local limit as well.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A negative floor or one above polynomial degree gives mass zero. At an integral value of the affine expression the index is that exact integer.",
+      "clause": "uniform-llt",
+      "conclusion": "These inequalities are equivalent to the supremum of the absolute local errors tending to zero. The epsilon/2 bound accounts for the strict inequality even when the supremum is unattained.",
+      "definitions": "Floor is applied to the full real affine expression and returns an integer. The resulting coefficient mass is multiplied by sigma and compared with the standard Gaussian PDF.",
+      "dependencies": "Section 4 on page 9 compares the floor-sampled mass scaled by sigma against the Gaussian density. Lean uses integer floor and gaussianPDFReal at zero and one.",
+      "hypotheses": "The outer target gives eventual admissible divergent ranks and supplies the same normalized rows and moments as in the central limit.",
+      "nonvacuity": "On the eventually rank-at-least-two rows sigma is positive, so real thresholds can select lattice indices with positive coefficient mass.",
+      "quantifiers": "Each positive epsilon permits a common tail on which the scaled local mass differs from the Gaussian density by less than epsilon for every real t.",
+      "scope_and_credit": "This clause is the local-limit component of Zhang and Zhao’s Conjecture 4.8, with the floor convention from their preceding definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The balanced case is included, and bounded-rank sequences fail the divergence premise. Allowing finitely many exceptional rows leaves each conclusion unchanged.",
+      "clause": "joint-positive-claim",
+      "conclusion": "The positive target requires the central and the local limits together. A proof supplying a single component would leave the other proof obligation outstanding.",
+      "definitions": "The function argument of each limit is the polynomial at ground-set size n and rank d(n). The target combines the two propositions with constructive conjunction.",
+      "dependencies": "Theorem 4.1 in Section 4 proves both limits for balanced ranks. The pinned SpeyerUniformNormality.result proves the claim with the same two premises and conjunction.",
+      "hypotheses": "The only outer mathematical premises are eventual integer half-rank admissibility and convergence of rank to infinity.",
+      "nonvacuity": "The balanced sequence d(n)=floor(n/2) witnesses admissibility and rank divergence, with nonzero Speyer polynomials on every row for n at least two.",
+      "quantifiers": "One arbitrary eventually admissible divergent rank function is fixed at a time. Both limit obligations apply to the same entire row sequence.",
+      "scope_and_credit": "Zhang and Zhao pose a single conjecture with two limits in arXiv v1. The subsequent pinned TrureTuring result covers its admissible divergent rank domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b6187110ee009a6b44a05f55639fa9836908116b6dfe6c17dccc71b24bc5d04f",
+  "repository": "lean4human/L4H-20261210-003955-9A13-ZhangZhaoSpeyerGUniformNormality",
+  "reviewer_operation": "site-review-pijHE1MJfd_QYr7ajzT3Kcc0jToKw6Z5l17M2GlFDWA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses exhaust the two rank hypotheses, the Speyer polynomial, the common normalized law and moments, both uniform error limits and their positive conjunction. They follow Proposition 1.1 and the standing convention in Section 1, the definitions in Section 4 and Conjecture 4.8. The balanced theorem is a subcase. Every clause is anchored to the frozen README and Target.lean, and both localized statements reproduce the same limit and assumption formulas.",
+  "source_digest": "bbfff72aa5c743efe1fe67c82a0513e324d5bc531318bff089a5e68a5b021622",
+  "target_id": "proposition"
+}
