@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-003955-9A13-ZhangZhaoSpeyerGUniformNormality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d\\colon\\mathbb N\\to\\mathbb N$ be any sequence satisfying $1\\le d(n)\\le\\lfloor n/2\\rfloor$ for all sufficiently large $n$ and $d(n)\\to\\infty$. The normalized coefficients of $f_n(x)=g_{n,d(n)}(x)$ satisfy both the uniform central limit theorem and the uniform local limit theorem.\n\n$$\n\\lim_{n\\to\\infty}\\ \\sup_{t\\in\\mathbb R}\n\\left|\\sum_{\\substack{0\\le k\\le\\deg f_n\\\\ k\\le\\mu_n+t\\sigma_n}}\np_n(k)-\\Phi(t)\\right|=0,\n$$\n\n$$\n\\lim_{n\\to\\infty}\\ \\sup_{t\\in\\mathbb R}\n\\left|\\sigma_n p_n\\bigl(\\lfloor\\mu_n+t\\sigma_n\\rfloor\\bigr)-\\varphi(t)\\right|=0.\n$$",
+          "title": "Normal limits for Speyer’s g-polynomial of uniform matroids (Zhang–Zhao Conjecture 4.8)",
+          "value": "This extends the balanced-rank limit law to every divergent rank sequence in the half-rank range and controls both cumulative probabilities and individual coefficient masses uniformly."
+        },
+        "zh": {
+          "statement": "设 $d\\colon\\mathbb N\\to\\mathbb N$ 为任意秩序列，满足 $d(n)\\to\\infty$，且对充分大的 $n$ 有 $1\\le d(n)\\le\\lfloor n/2\\rfloor$。则 $f_n(x)=g_{n,d(n)}(x)$ 的归一化系数同时满足以下一致中心极限和一致局部极限。\n\n$$\n\\lim_{n\\to\\infty}\\ \\sup_{t\\in\\mathbb R}\n\\left|\\sum_{\\substack{0\\le k\\le\\deg f_n\\\\ k\\le\\mu_n+t\\sigma_n}}\np_n(k)-\\Phi(t)\\right|=0,\n$$\n\n$$\n\\lim_{n\\to\\infty}\\ \\sup_{t\\in\\mathbb R}\n\\left|\\sigma_n p_n\\bigl(\\lfloor\\mu_n+t\\sigma_n\\rfloor\\bigr)-\\varphi(t)\\right|=0.\n$$",
+          "title": "均匀拟阵 Speyer g-多项式系数的渐近正态性（张–赵猜想 4.8）",
+          "value": "该猜想将平衡秩的极限律推广到半秩范围内任意趋于无穷的秩序列，并一致控制累积概率和单个系数的概率质量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rong Zhang",
+          "James Jing Yu Zhao"
+        ],
+        "locator": "arXiv:2408.15506v1, §4, Conjecture 4.8, printed and PDF p. 13. The integer rank domain and half-rank convention are in §1, pp. 1–2. The two limits and their normalization are in §4, pp. 8–9.",
+        "path": "README.md",
+        "prior_credit": "Zhang and Zhao prove the balanced-rank case in Theorem 4.1 and ask about arbitrary divergent ranks in Conjecture 4.8. The pinned TrureTuring result proves both limits for all eventually admissible divergent integer rank sequences.",
+        "revision": "e34e5e8d5fed1c300f41b31572c40b913e1b1e8b",
+        "sha256": "0c2e1370fcfc0fd479c21c092713f8ef35a92c605bf564f6c7acf4a047a76bfd"
+      },
+      "state": "preparing",
+      "target_digest": "9136751fbd56b876422cc6414ad6a686c90a8b036440d5149d800b4e3101772a"
+    }
+  }
 }
