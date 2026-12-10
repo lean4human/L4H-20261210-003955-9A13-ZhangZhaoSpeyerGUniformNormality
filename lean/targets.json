@@ -24,6 +24,30 @@
           "value": "该猜想将平衡秩的极限律推广到半秩范围内任意趋于无穷的秩序列，并一致控制累积概率和单个系数的概率质量。"
         }
       },
+      "review": {
+        "boundary_cases": "Initial rows may violate the half-rank condition because both the source limit and the target hypotheses are eventual; coefficients outside the finite degree range are zero, matching the source convention.",
+        "correspondence": {
+          "conclusion": "The target conjoins an epsilon-eventual uniform CDF estimate and an epsilon-eventual uniform local estimate with the same mean, standard deviation, floor, and Gaussian CDF or density as the source.",
+          "correspondence": "Conjecture 4.8 says “a real function of n.” Section 1 defines the polynomial on integer matroid ranks and adopts the half-rank convention by rank-complement symmetry. The archive records the integer-domain interpretation and the frozen README explicitly states the resulting natural-valued domain and eventual bounds.",
+          "definitions": "Proposition 1.1 and formula (1.1) give the factorial sum for the uniform-matroid Speyer g-polynomial, and the frozen Lean definition uses the same finite index range and factorial factors.",
+          "hypotheses": "The formal target quantifies over natural-valued rank sequences, requires eventual 1 ≤ d(n) and d(n) ≤ n / 2, and requires Tendsto d atTop atTop, matching the stated integer-rank half-rank convention.",
+          "reviewer": "site-review-mAbIEDv2IUP7Mnw12XTw4Udaxutuy4oDlUIUGNu9Wo4",
+          "scope": "Theorem 4.1 proves the normal limits for balanced ranks, and Conjecture 4.8 asks for both limits on divergent ranks. The fixed TrureTuring declaration proves both limits on the registered integer half-rank domain.",
+          "source_statement": "The paper's Conjecture 4.8 is located at printed and PDF page 13, while the frozen statement spells out both limit formulas and the normalized coefficient law."
+        },
+        "dependencies": "The supplied proof imports the fixed SpeyerUniformNormality.result declaration at revision b253d330cf4d798996da941c53ba792e34f46e40 and only identifies its Gaussian owners and definitions with the frozen target.",
+        "domains": "The row index and rank are natural numbers, thresholds and polynomial coefficients are real numbers, and the coefficient probability is evaluated at integer indices with zero mass off support.",
+        "evidence": {
+          "audit_sha256": "2559e9d3ddf7ddd5487e2ccf751fdf377ea7a09ba9740337a50cdf78490ff531",
+          "owner_pull_request": 1,
+          "proposal_sha256": "50cdf8e0939d0b1f76a33cb7ec307274f9b73c968a3f66421d25c56bb4078e2e"
+        },
+        "nonvacuity": "The balanced sequence d(n)=⌊n/2⌋ is eventually admissible and diverges, so the quantified domain contains the paper's Theorem 4.1 sequence and is not empty.",
+        "preparer": "site-publication-e34e5e8d5fed1c300f41b31572c40b913e1b1e8b",
+        "reviewer": "site-review-mAbIEDv2IUP7Mnw12XTw4Udaxutuy4oDlUIUGNu9Wo4",
+        "source_sha256": "0c2e1370fcfc0fd479c21c092713f8ef35a92c605bf564f6c7acf4a047a76bfd",
+        "target_digest": "9136751fbd56b876422cc6414ad6a686c90a8b036440d5149d800b4e3101772a"
+      },
       "source": {
         "authors": [
           "Rong Zhang",
@@ -35,7 +59,7 @@
         "revision": "e34e5e8d5fed1c300f41b31572c40b913e1b1e8b",
         "sha256": "0c2e1370fcfc0fd479c21c092713f8ef35a92c605bf564f6c7acf4a047a76bfd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9136751fbd56b876422cc6414ad6a686c90a8b036440d5149d800b4e3101772a"
     }
   }
