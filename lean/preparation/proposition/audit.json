@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source's real-function phrase is read on the integer rank domain of its polynomial. The eventual half-rank bounds permit arbitrary values at finitely many initial indices without affecting the limit conclusions.",
+      "clause": "rank-domain-and-quantifiers",
+      "conclusion": "The target passes the same admissible sequence to both CLT and LLT predicates and conjoins them, preserving the source request for both limit theorems.",
+      "definitions": "The domain is natural-valued because the paper defines uniform matroid ranks as integers and states the rank-complement symmetry before assuming 1 ≤ d ≤ floor(n/2). Nat division by two is the floor convention used in the frozen statement.",
+      "dependencies": "The fixed result accepts eventual admissibility followed by divergence at infinity and returns the two limits for the same sequence, in the same order as wishpool_target_prop.",
+      "hypotheses": "The eventual filter allows finitely many exceptional rows, exactly as the asymptotic limit permits. Tendsto atTop atTop expresses divergence and imposes no extra monotonicity or rate condition.",
+      "nonvacuity": "The sequence floor(n/2) satisfies the eventual half-rank bounds and diverges, so the quantified proposition includes the balanced case treated by Theorem 4.1.",
+      "quantifiers": "The Lean proposition universally quantifies d : ℕ → ℕ, then takes the eventual conjunction 1 ≤ d n ∧ d n ≤ n / 2 and Tendsto d atTop atTop. This preserves the source's divergent sequence and half-rank convention after integer-domain interpretation.",
+      "scope_and_credit": "The original conjecture is credited to Zhang and Zhao at Conjecture 4.8, while the formal proof credit is attributed separately to the fixed TrureTuring revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source states 1 ≤ d ≤ n-1 for the polynomial formula, and the target's eventual half-rank condition implies that range for all sufficiently large n. The finite initial rows are harmless to an eventual statement.",
+      "clause": "speyer-g-polynomial",
+      "conclusion": "The target's SpeyerNormality.g is the same polynomial family used as f_n in the CLT and LLT functions, so no different object is proved.",
+      "definitions": "The summation starts at i = 1 and ends at min(d,n-d), with coefficient (n-i-1)! divided by (d-i)!(n-d-i)!(i-1)! and monomial X^i. This is formula (1.1) and Proposition 1.1 term for term.",
+      "dependencies": "The upstream result uses its matching SpeyerUniformNormality.g definition, and Solution.lean explicitly unfolds both definitions in the simpa steps.",
+      "hypotheses": "Under eventual 1 ≤ d(n) ≤ n/2, every factorial argument in the displayed range is a natural number with the intended nonnegative value. Rows outside the eventual range do not affect the limits.",
+      "nonvacuity": "Every admissible row has min(d,n-d) ≥ 1, so the sum includes i = 1 with a strictly positive coefficient, and evaluation of the polynomial at one is positive.",
+      "quantifiers": "For every n and d the Lean definition constructs a real polynomial, and the outer proposition later restricts the rows eventually to the admissible half-rank domain. This matches the source's finite rank-indexed family.",
+      "scope_and_credit": "Zhang and Zhao present the factorial formula in Proposition 1.1 and attribute it to Speyer's Proposition 10.1. The formal proof of the limit claim is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k < 0 the explicit branch gives zero, while k above the degree has zero polynomial coefficient. This covers the source's stated out-of-support convention.",
+      "clause": "moments-and-coefficient-law",
+      "conclusion": "The CLT sums these normalized masses and the LLT scales one mass by sigma, so both conclusions use the same law and moments as the source.",
+      "definitions": "prob divides the coefficient by evaluation at one and returns zero for negative integer indices. mu is f'(1)/f(1), sigmaSq is f''(1)/f(1)+mu-mu^2, and sigma is its nonnegative square root, exactly as the frozen assumptions.",
+      "dependencies": "After applying the fixed result, Solution.lean unfolds the target and upstream definitions of prob, mu, sigmaSq and sigma in the comparison of the two limit predicates.",
+      "hypotheses": "On admissible rows the factorial polynomial has the source coefficient support, and the derivative evaluations and normalization are the same formal expressions. No unlisted probabilistic assumption is inserted into the target.",
+      "nonvacuity": "Each admissible g-polynomial has positive evaluation at one because its coefficients in the indices 1 through min(d,n-d) are positive. The division defines normalized masses on those rows.",
+      "quantifiers": "The coefficient law takes every integer k and the derivative formulas act on real polynomials. Each asymptotic predicate evaluates these definitions row by row on the same f_n.",
+      "scope_and_credit": "Section 4 gives the normalization, and the criterion attributed to Bender in Theorem 4.2 gives the derivative moment formulas. The fixed TrureTuring result supplies the general limit proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Using natDegree + 1 includes every coefficient index from zero through the degree, including the zero constant coefficient of these g-polynomials. Negative indices contribute no mass under the source convention.",
+      "clause": "central-limit",
+      "conclusion": "The absolute difference between the cumulative coefficient mass and the Gaussian CDF is required to be below every positive epsilon uniformly in t, preserving the source direction toward zero.",
+      "definitions": "The central predicate sums prob over the finite range 0 through natDegree and filters k ≤ mu + t sigma. The Gaussian CDF is cdf of a mean-zero unit-variance Gaussian, matching Phi.",
+      "dependencies": "The proof identifies SpeyerNormality.CLT with BernoulliTriangularLimits.CLT and proves the Gaussian CDF identity before applying the fixed result.",
+      "hypotheses": "The finite range represents the source's coefficient support, and prob is zero outside support. The sequence and moments are supplied by the same f n used in the polynomial definition.",
+      "nonvacuity": "The sequence floor(n/2) satisfies the rank conditions and the threshold domain contains t = 0, so the limit imposes a uniform error estimate on genuine coefficient distributions.",
+      "quantifiers": "The source takes a limit of the supremum of the absolute error over all real thresholds. Lean requires for every positive epsilon an eventual row index set on which the estimate holds for every real t. Applying the estimate with half epsilon gives a strict supremum bound.",
+      "scope_and_credit": "The paper's Section 4 defines the central limit through the same coefficient CDF expression, while the generalized integer-rank proof comes from the fixed TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative floors receive zero probability by the explicit conditional branch. For nonnegative floors above the degree, Polynomial.coeff gives zero, preserving the source support convention.",
+      "clause": "local-limit-floor",
+      "conclusion": "The scaled mass at the integer floor and the standard Gaussian density are subtracted within an absolute value. This absolute error tends uniformly to zero over all real thresholds.",
+      "definitions": "The target evaluates sigma times prob at the integer floor of mu + t sigma and compares it with gaussianPDFReal 0 1 t. This is the source's local limit and standard normal density.",
+      "dependencies": "Solution.lean unfolds the local-limit definitions and invokes the fixed stdNormalPDF_eq_gaussianPDFReal identity, establishing the density correspondence without changing the target.",
+      "hypotheses": "The floor is applied to the real threshold expression before it is passed to the integer-valued coefficient law, and the same f, mu, and sigma definitions are used as in the central predicate.",
+      "nonvacuity": "For divergent admissible ranks the upstream variance diverges, so the local scaling is meaningful on the intended asymptotic rows and is not discharged by an empty domain.",
+      "quantifiers": "For every positive epsilon, all sufficiently large rows satisfy the error estimate for every real t. This expresses convergence to zero of the supremum of the local absolute error.",
+      "scope_and_credit": "The floor convention is located in Section 4 page 9 of the cited paper, and the generalized proof is supplied by the fixed TrureTuring declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "50cdf8e0939d0b1f76a33cb7ec307274f9b73c968a3f66421d25c56bb4078e2e",
+  "repository": "lean4human/L4H-20261210-003955-9A13-ZhangZhaoSpeyerGUniformNormality",
+  "reviewer_operation": "site-review-mAbIEDv2IUP7Mnw12XTw4Udaxutuy4oDlUIUGNu9Wo4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen excerpts cover the universal rank sequence, eventual half-rank admissibility, divergence, the factorial sum, probability normalization, mean, standard deviation, out-of-support convention, and both uniform limits with the integer floor in the local limit. The paper's real-function wording is interpreted on its defined integer rank domain. The English and Chinese publication formulas match all corresponding frozen obligations and the supplied KaTeX 0.19.1 render records.",
+  "source_digest": "0c2e1370fcfc0fd479c21c092713f8ef35a92c605bf564f6c7acf4a047a76bfd",
+  "target_id": "proposition"
+}

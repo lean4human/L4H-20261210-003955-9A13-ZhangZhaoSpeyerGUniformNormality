@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\colon\\mathbb N\\to\\mathbb N$ be any sequence satisfying $1\\le d(n)\\le\\lfloor n/2\\rfloor$ for all sufficiently large $n$ and $d(n)\\to\\infty$. The normalized coefficients of $f_n(x)=g_{n,d(n)}(x)$ satisfy both the uniform central limit theorem and the uniform local limit theorem.",
+      "id": "rank-domain-and-quantifiers",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ → ℕ,\n    (∀ᶠ n in atTop, 1 ≤ d n ∧ d n ≤ n / 2) → Tendsto d atTop atTop →\n    SpeyerNormality.CLT (fun n => SpeyerNormality.g n (d n)) ∧\n      SpeyerNormality.LLT (fun n => SpeyerNormality.g n (d n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integers $n\\ge 2$ and $1\\le d\\le n-1$, the uniform matroid $U_{n,d}$ has rank $d$ on $n$ elements. Its Speyer $g$-polynomial is\n$$\ng_{n,d}(x)=\\sum_{i=1}^{\\min(d,n-d)}\n\\frac{(n-i-1)!}{(d-i)!(n-d-i)!(i-1)!}\\,x^i.\n$$",
+      "id": "speyer-g-polynomial",
+      "lean_fragment": "noncomputable def SpeyerNormality.g (n d : ℕ) : Polynomial ℝ :=\n  ∑ i ∈ Finset.Icc 1 (min d (n - d)),\n    C (((n - i - 1).factorial : ℝ) /\n      ((d - i).factorial * (n - d - i).factorial * (i - 1).factorial)) * X ^ i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $f_n(x)=g_{n,d(n)}(x)$ on the admissible rows, let $p_n$ be the normalized coefficient law and let $\\mu_n,\\sigma_n$ be its mean and standard deviation.\n$$\np_n(k)=\\frac{[x^k]f_n(x)}{f_n(1)},\\qquad\n\\mu_n=\\frac{f_n'(1)}{f_n(1)},\\qquad\n\\sigma_n=\\sqrt{\\frac{f_n''(1)}{f_n(1)}+\\mu_n-\\mu_n^2}.\n$$\n\nHere $p_n(k)=0$ for integers $k<0$ or $k>\\deg f_n$. Write $\\Phi$ and $\\varphi$ for the cumulative distribution function and density of the standard normal law.",
+      "id": "moments-and-coefficient-law",
+      "lean_fragment": "noncomputable def SpeyerNormality.mu (f : Polynomial ℝ) : ℝ :=\n  (derivative f).eval 1 / f.eval 1\n\nnoncomputable def SpeyerNormality.sigmaSq (f : Polynomial ℝ) : ℝ :=\n  (derivative (derivative f)).eval 1 / f.eval 1 +\n    SpeyerNormality.mu f - SpeyerNormality.mu f ^ 2\n\nnoncomputable def SpeyerNormality.sigma (f : Polynomial ℝ) : ℝ :=\n  Real.sqrt (SpeyerNormality.sigmaSq f)\n\nnoncomputable def SpeyerNormality.prob (f : Polynomial ℝ) (k : ℤ) : ℝ :=\n  if 0 ≤ k then f.coeff k.toNat / f.eval 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\lim_{n\\to\\infty}\\ \\sup_{t\\in\\mathbb R}\n\\left|\\sum_{\\substack{0\\le k\\le\\deg f_n\\\\ k\\le\\mu_n+t\\sigma_n}}\np_n(k)-\\Phi(t)\\right|=0,\n$$",
+      "id": "central-limit",
+      "lean_fragment": "def SpeyerNormality.CLT (f : ℕ → Polynomial ℝ) : Prop :=\n  ∀ ε > 0, ∀ᶠ n in atTop, ∀ t : ℝ,\n    |(∑ k ∈ (Finset.range ((f n).natDegree + 1)).filter\n        (fun k : ℕ) => (k : ℝ) ≤ SpeyerNormality.mu (f n) + t * SpeyerNormality.sigma (f n)),\n        SpeyerNormality.prob (f n) k) -\n      ProbabilityTheory.cdf (ProbabilityTheory.gaussianReal 0 1) t| < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\lim_{n\\to\\infty}\\ \\sup_{t\\in\\mathbb R}\n\\left|\\sigma_n p_n\\bigl(\\lfloor\\mu_n+t\\sigma_n\\rfloor\\bigr)-\\varphi(t)\\right|=0.\n$$",
+      "id": "local-limit-floor",
+      "lean_fragment": "def SpeyerNormality.LLT (f : ℕ → Polynomial ℝ) : Prop :=\n  ∀ ε > 0, ∀ᶠ n in atTop, ∀ t : ℝ,\n    |SpeyerNormality.sigma (f n) *\n        SpeyerNormality.prob (f n) ⌊SpeyerNormality.mu (f n) + t * SpeyerNormality.sigma (f n)⌋ -\n      ProbabilityTheory.gaussianPDFReal 0 1 t| < ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e34e5e8d5fed1c300f41b31572c40b913e1b1e8b",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition packages both limits for every eventually half-rank-admissible natural-valued rank sequence, with a fixed upstream theorem and a matching proof file available.",
+      "credit": "The conjecture is attributed to Rong Zhang and James Jing Yu Zhao, while the fixed Lean theorem is credited to TrureTuring revision b253d330cf4d798996da941c53ba792e34f46e40.",
+      "motivation": "The paper's Conjecture 4.8 asks for uniform central and local normal limits as the rank diverges, so this review checks the registered integer-rank proposition against the cited source.",
+      "statement": "Let $d\\colon\\mathbb N\\to\\mathbb N$ be any sequence satisfying $1\\le d(n)\\le\\lfloor n/2\\rfloor$ for all sufficiently large $n$ and $d(n)\\to\\infty$. The normalized coefficients of $f_n(x)=g_{n,d(n)}(x)$ satisfy both the uniform central limit theorem and the uniform local limit theorem.\n\n$$\n\\lim_{n\\to\\infty}\\ \\sup_{t\\in\\mathbb R}\n\\left|\\sum_{\\substack{0\\le k\\le\\deg f_n\\\\ k\\le\\mu_n+t\\sigma_n}}\np_n(k)-\\Phi(t)\\right|=0,\n$$\n\n$$\n\\lim_{n\\to\\infty}\\ \\sup_{t\\in\\mathbb R}\n\\left|\\sigma_n p_n\\bigl(\\lfloor\\mu_n+t\\sigma_n\\rfloor\\bigr)-\\varphi(t)\\right|=0.\n$$",
+      "title": "Normal limits for Speyer’s g-polynomial of uniform matroids (Zhang–Zhao Conjecture 4.8)"
+    },
+    "zh": {
+      "contribution": "登记命题对每个最终满足半秩约束的自然值秩序列同时给出两个极限，并有固定上游定理及对应解答文件可供核验。",
+      "credit": "猜想归属于 Rong Zhang 与 James Jing Yu Zhao，固定 Lean 定理归属于 TrureTuring 提交 b253d330cf4d798996da941c53ba792e34f46e40。",
+      "motivation": "论文猜想 4.8 讨论秩趋于无穷时的一致中心极限和一致局部极限，本审核据此把登记的整数秩命题逐项对照原文。",
+      "statement": "设 $d\\colon\\mathbb N\\to\\mathbb N$ 为任意秩序列，满足 $d(n)\\to\\infty$，且对充分大的 $n$ 有 $1\\le d(n)\\le\\lfloor n/2\\rfloor$。则 $f_n(x)=g_{n,d(n)}(x)$ 的归一化系数同时满足以下一致中心极限和一致局部极限。\n\n$$\n\\lim_{n\\to\\infty}\\ \\sup_{t\\in\\mathbb R}\n\\left|\\sum_{\\substack{0\\le k\\le\\deg f_n\\\\ k\\le\\mu_n+t\\sigma_n}}\np_n(k)-\\Phi(t)\\right|=0,\n$$\n\n$$\n\\lim_{n\\to\\infty}\\ \\sup_{t\\in\\mathbb R}\n\\left|\\sigma_n p_n\\bigl(\\lfloor\\mu_n+t\\sigma_n\\rfloor\\bigr)-\\varphi(t)\\right|=0.\n$$",
+      "title": "均匀拟阵 Speyer g-多项式系数的渐近正态性（张–赵猜想 4.8）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-003955-9A13-ZhangZhaoSpeyerGUniformNormality",
+  "review_scope": {
+    "boundary_cases": "Initial rows may violate the half-rank condition because both the source limit and the target hypotheses are eventual; coefficients outside the finite degree range are zero, matching the source convention.",
+    "correspondence": {
+      "conclusion": "The target conjoins an epsilon-eventual uniform CDF estimate and an epsilon-eventual uniform local estimate with the same mean, standard deviation, floor, and Gaussian CDF or density as the source.",
+      "correspondence": "Conjecture 4.8 says “a real function of n.” Section 1 defines the polynomial on integer matroid ranks and adopts the half-rank convention by rank-complement symmetry. The archive records the integer-domain interpretation and the frozen README explicitly states the resulting natural-valued domain and eventual bounds.",
+      "definitions": "Proposition 1.1 and formula (1.1) give the factorial sum for the uniform-matroid Speyer g-polynomial, and the frozen Lean definition uses the same finite index range and factorial factors.",
+      "hypotheses": "The formal target quantifies over natural-valued rank sequences, requires eventual 1 ≤ d(n) and d(n) ≤ n / 2, and requires Tendsto d atTop atTop, matching the stated integer-rank half-rank convention.",
+      "reviewer": "site-review-mAbIEDv2IUP7Mnw12XTw4Udaxutuy4oDlUIUGNu9Wo4",
+      "scope": "Theorem 4.1 proves the normal limits for balanced ranks, and Conjecture 4.8 asks for both limits on divergent ranks. The fixed TrureTuring declaration proves both limits on the registered integer half-rank domain.",
+      "source_statement": "The paper's Conjecture 4.8 is located at printed and PDF page 13, while the frozen statement spells out both limit formulas and the normalized coefficient law."
+    },
+    "dependencies": "The supplied proof imports the fixed SpeyerUniformNormality.result declaration at revision b253d330cf4d798996da941c53ba792e34f46e40 and only identifies its Gaussian owners and definitions with the frozen target.",
+    "domains": "The row index and rank are natural numbers, thresholds and polynomial coefficients are real numbers, and the coefficient probability is evaluated at integer indices with zero mass off support.",
+    "nonvacuity": "The balanced sequence d(n)=⌊n/2⌋ is eventually admissible and diverges, so the quantified domain contains the paper's Theorem 4.1 sequence and is not empty.",
+    "preparer": "site-publication-e34e5e8d5fed1c300f41b31572c40b913e1b1e8b",
+    "reviewer": "site-review-mAbIEDv2IUP7Mnw12XTw4Udaxutuy4oDlUIUGNu9Wo4",
+    "source_sha256": "0c2e1370fcfc0fd479c21c092713f8ef35a92c605bf564f6c7acf4a047a76bfd",
+    "target_digest": "9136751fbd56b876422cc6414ad6a686c90a8b036440d5149d800b4e3101772a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rong Zhang",
+      "James Jing Yu Zhao"
+    ],
+    "locator": "arXiv:2408.15506v1, §4, Conjecture 4.8, printed and PDF p. 13. The integer rank domain and half-rank convention are in §1, pp. 1–2. The two limits and their normalization are in §4, pp. 8–9.",
+    "path": "README.md",
+    "prior_credit": "Zhang and Zhao prove the balanced-rank case in Theorem 4.1 and ask about arbitrary divergent ranks in Conjecture 4.8. The pinned TrureTuring result proves both limits for all eventually admissible divergent integer rank sequences.",
+    "revision": "e34e5e8d5fed1c300f41b31572c40b913e1b1e8b",
+    "sha256": "0c2e1370fcfc0fd479c21c092713f8ef35a92c605bf564f6c7acf4a047a76bfd"
+  },
+  "source_digest": "0c2e1370fcfc0fd479c21c092713f8ef35a92c605bf564f6c7acf4a047a76bfd",
+  "sources": {
+    "README.md": {
+      "sha256": "0c2e1370fcfc0fd479c21c092713f8ef35a92c605bf564f6c7acf4a047a76bfd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Polynomial\nopen scoped BigOperators\n\n/-- Zhang–Zhao, arXiv:2408.15506v1, Proposition 1.1 and formula (1.1).\n    The polynomial and moment definitions follow the pinned TrureTuring formalization. -/\nnoncomputable def SpeyerNormality.g (n d : ℕ) : Polynomial ℝ :=\n  ∑ i ∈ Finset.Icc 1 (min d (n - d)),\n    C (((n - i - 1).factorial : ℝ) /\n      ((d - i).factorial * (n - d - i).factorial * (i - 1).factorial)) * X ^ i\n\nnoncomputable def SpeyerNormality.mu (f : Polynomial ℝ) : ℝ :=\n  (derivative f).eval 1 / f.eval 1\n\nnoncomputable def SpeyerNormality.sigmaSq (f : Polynomial ℝ) : ℝ :=\n  (derivative (derivative f)).eval 1 / f.eval 1 +\n    SpeyerNormality.mu f - SpeyerNormality.mu f ^ 2\n\nnoncomputable def SpeyerNormality.sigma (f : Polynomial ℝ) : ℝ :=\n  Real.sqrt (SpeyerNormality.sigmaSq f)\n\nnoncomputable def SpeyerNormality.prob (f : Polynomial ℝ) (k : ℤ) : ℝ :=\n  if 0 ≤ k then f.coeff k.toNat / f.eval 1 else 0\n\n/-- The uniform central limit in §4, pp. 8–9. -/\ndef SpeyerNormality.CLT (f : ℕ → Polynomial ℝ) : Prop :=\n  ∀ ε > 0, ∀ᶠ n in atTop, ∀ t : ℝ,\n    |(∑ k ∈ (Finset.range ((f n).natDegree + 1)).filter\n        (fun k : ℕ) => (k : ℝ) ≤ SpeyerNormality.mu (f n) + t * SpeyerNormality.sigma (f n)),\n        SpeyerNormality.prob (f n) k) -\n      ProbabilityTheory.cdf (ProbabilityTheory.gaussianReal 0 1) t| < ε\n\n/-- The uniform local limit with the integer floor in §4, p. 9. -/\ndef SpeyerNormality.LLT (f : ℕ → Polynomial ℝ) : Prop :=\n  ∀ ε > 0, ∀ᶠ n in atTop, ∀ t : ℝ,\n    |SpeyerNormality.sigma (f n) *\n        SpeyerNormality.prob (f n) ⌊SpeyerNormality.mu (f n) + t * SpeyerNormality.sigma (f n)⌋ -\n      ProbabilityTheory.gaussianPDFReal 0 1 t| < ε\n\n/-- Conjecture 4.8, p. 13, on the integer ranks in §1, pp. 1–2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ → ℕ,\n    (∀ᶠ n in atTop, 1 ≤ d n ∧ d n ≤ n / 2) → Tendsto d atTop atTop →\n    SpeyerNormality.CLT (fun n => SpeyerNormality.g n (d n)) ∧\n      SpeyerNormality.LLT (fun n => SpeyerNormality.g n (d n))\n",
+    "state": "preparing",
+    "target_digest": "9136751fbd56b876422cc6414ad6a686c90a8b036440d5149d800b4e3101772a"
+  },
+  "target_id": "proposition"
+}
