@@ -27,7 +27,7 @@ noncomputable def SpeyerNormality.prob (f : Polynomial ℝ) (k : ℤ) : ℝ :=
 def SpeyerNormality.CLT (f : ℕ → Polynomial ℝ) : Prop :=
   ∀ ε > 0, ∀ᶠ n in atTop, ∀ t : ℝ,
     |(∑ k ∈ (Finset.range ((f n).natDegree + 1)).filter
-        (fun k : ℕ) => (k : ℝ) ≤ SpeyerNormality.mu (f n) + t * SpeyerNormality.sigma (f n)),
+        (fun k : ℕ => (k : ℝ) ≤ SpeyerNormality.mu (f n) + t * SpeyerNormality.sigma (f n)),
         SpeyerNormality.prob (f n) k) -
       ProbabilityTheory.cdf (ProbabilityTheory.gaussianReal 0 1) t| < ε
 
