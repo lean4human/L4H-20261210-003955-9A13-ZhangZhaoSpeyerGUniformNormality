@@ -24,6 +24,30 @@
           "value": "该猜想将平衡秩的极限律推广到半秩范围内任意趋于无穷的秩序列，并一致控制累积概率和单个系数的概率质量。"
         }
       },
+      "review": {
+        "boundary_cases": "Initial invalid rows can be omitted from a tail. The row law is zero outside the coefficient support. The rank-one row may be degenerate, and the local limit uses integer floor even outside support.",
+        "correspondence": {
+          "conclusion": "The target asserts CLT and LLT jointly. Each is expressed by a tail for every positive tolerance, uniform over the whole real line.",
+          "correspondence": "The finite-support threshold sum is the displayed cumulative mass, and the floor returns the integer sampled by the local law. Applying half the tolerance yields each displayed supremum limit.",
+          "definitions": "The factorial polynomial from Proposition 1.1, the normalized coefficient law, the derivative-ratio mean and variance, and the two standard Gaussian functions correspond to the frozen Lean definitions.",
+          "hypotheses": "For an arbitrary natural-valued rank sequence, admissibility 1 ≤ d(n) ≤ floor(n/2) holds eventually and rank tends to positive infinity. The stated scope follows the standing rank-complement convention.",
+          "reviewer": "site-review-pijHE1MJfd_QYr7ajzT3Kcc0jToKw6Z5l17M2GlFDWA",
+          "scope": "This is the positive proposition from arXiv v1 within its integer half-rank convention. Theorem 4.1 covers the balanced special case. The upstream Lean result proves both limits on the full registered domain.",
+          "source_statement": "Conjecture 4.8 on page 13 asks for central and local normal limits along ranks tending to infinity. Section 1 on pages 1–2 and Section 4 on pages 8–9 supply its standing domain and definitions."
+        },
+        "dependencies": "The frozen file imports Mathlib for polynomials, filters, natural division, integer floor and Gaussian functions. The pinned TrureTuring file supplies g, claim and result for the later proof citation.",
+        "domains": "Ground-set size and rank are natural numbers, polynomial coefficients and thresholds are real, and the coefficient law accepts integer indices.",
+        "evidence": {
+          "audit_sha256": "c52a89f0b4f93b8867397e906ba37fdf2610dfc45f47d51da6470b65dd4a0f3f",
+          "owner_pull_request": 2,
+          "proposal_sha256": "b6187110ee009a6b44a05f55639fa9836908116b6dfe6c17dccc71b24bc5d04f"
+        },
+        "nonvacuity": "The balanced rank floor(n/2) is admissible for n ≥ 2 and eventually exceeds any prescribed natural bound. Each admissible polynomial has positive evaluation at one.",
+        "preparer": "site-publication-f2bacd31bb9c28760f3139f3ce20ce791c0b4aeb",
+        "reviewer": "site-review-pijHE1MJfd_QYr7ajzT3Kcc0jToKw6Z5l17M2GlFDWA",
+        "source_sha256": "bbfff72aa5c743efe1fe67c82a0513e324d5bc531318bff089a5e68a5b021622",
+        "target_digest": "1874bb0d04299d3f0ed7f1205cee0101b9e833eadefcbf821833d370f4f1e1ef"
+      },
       "source": {
         "authors": [
           "Rong Zhang",
@@ -35,7 +59,7 @@
         "revision": "f2bacd31bb9c28760f3139f3ce20ce791c0b4aeb",
         "sha256": "bbfff72aa5c743efe1fe67c82a0513e324d5bc531318bff089a5e68a5b021622"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1874bb0d04299d3f0ed7f1205cee0101b9e833eadefcbf821833d370f4f1e1ef"
     }
   }
