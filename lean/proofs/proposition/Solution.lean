@@ -34,8 +34,7 @@ private theorem speyerNormalityCentralMass (f : Polynomial ℝ) (t : ℝ) :
           BernoulliTriangularLimits.mu f + t * BernoulliTriangularLimits.sigma f),
         BernoulliTriangularLimits.prob f k) := by
   apply Finset.sum_congr
-  · ext k
-    simp only [Finset.mem_filter, speyerNormalityMu, speyerNormalitySigma]
+  · rfl
   · intro k _
     exact speyerNormalityProb f k
 
